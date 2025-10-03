@@ -1,0 +1,387 @@
+/* Reset dan Gaya Dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Warna Mode Terang */
+  --bg-primary: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  --bg-card: #ffffff;
+  --bg-list-item: #f8fafc;
+  --bg-list-item-hover: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #94a3b8;
+  --accent-primary: #3b82f6;
+  --accent-success: #10b981;
+  --border-radius: 16px;
+  --shadow-light: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 5px 15px rgba(59, 130, 246, 0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Transisi lebih halus */
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: var(--transition);
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Efek background halus dengan partikel (opsional, bisa ditambahkan via JS) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  padding: 32px; /* Padding lebih besar untuk ruang bernapas */
+  width: 100%;
+  max-width: 380px; /* Lebar sedikit lebih besar untuk estetika */
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px); /* Efek kaca buram untuk modernitas */
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent-primary), #8b5cf6, var(--accent-success));
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.card:hover::before {
+  opacity: 1;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.2);
+}
+
+/* Header yang Lebih Menarik */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.header h2 {
+  font-size: 24px;
+  font-weight: 700; /* Bold lebih tebal */
+  color: var(--text-primary);
+  margin: 0;
+  background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: var(--transition);
+}
+
+.header button {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+  border: 2px solid transparent;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 12px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--accent-primary);
+  backdrop-filter: blur(10px);
+}
+
+.header button:hover {
+  background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+  color: white;
+  transform: rotate(180deg) scale(1.1); /* Rotasi untuk tombol tema */
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-primary);
+}
+
+.header button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Daftar Todo yang Ditingkatkan */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Gap lebih besar */
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--accent-primary), #8b5cf6);
+  border-radius: 10px;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--accent-primary), #8b5cf6);
+  opacity: 0.8;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px; /* Padding lebih nyaman */
+  border-radius: var(--border-radius);
+  background: var(--bg-list-item);
+  transition: var(--transition);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-primary);
+  transform: scaleY(0);
+  transition: var(--transition);
+}
+
+.todo-list li:hover {
+  background: var(--bg-list-item-hover);
+  transform: translateX(8px) scale(1.02); /* Geser dan skala untuk efek dinamis */
+  box-shadow: var(--shadow-hover);
+}
+
+.todo-list li:hover::before {
+  transform: scaleY(1); /* Garis samping muncul saat hover */
+}
+
+.todo-list input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: var(--accent-primary);
+  transition: var(--transition);
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1)); /* Bayangan halus pada checkbox */
+}
+
+.todo-list input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.todo-list label {
+  font-size: 16px; /* Ukuran font lebih besar */
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex: 1;
+  transition: var(--transition);
+  user-select: none;
+  position: relative;
+}
+
+.todo-list input[type="checkbox"]:checked + label {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  transform: scale(0.98); /* Sedikit menyusut saat selesai */
+}
+
+.todo-list input[type="checkbox"]:checked + label::after {
+  content: ' ✨'; /* Ikon bintang untuk completed, lebih menarik daripada centang */
+  font-size: 14px;
+  margin-left: 8px;
+  animation: sparkle 0.5s ease-in-out;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Status Kosong yang Menarik */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  font-style: italic;
+  animation: fadeIn 0.5s ease;
+}
+
+.empty-state::before {
+  content: '📝✨';
+  display: block;
+  font-size: 64px;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mode Gelap yang Ditingkatkan */
+body.dark {
+  --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --bg-card: #1e293b;
+  --bg-list-item: #334155;
+  --bg-list-item-hover: #475569;
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-light: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 5px 15px rgba(59, 130, 246, 0.2);
+}
+
+body.dark .card {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark .header h2 {
+  color: var(--text-primary);
+}
+
+body.dark .header button {
+  color: #60a5fa; /* Biru lebih terang di dark mode */
+}
+
+body.dark .header button:hover {
+  background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+  color: white;
+}
+
+body.dark .todo-list li {
+  background: var(--bg-list-item);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .todo-list li:hover {
+  background: var(--bg-list-item-hover);
+}
+
+body.dark .todo-list label {
+  color: var(--text-secondary);
+}
+
+body.dark .todo-list input[type="checkbox"]:checked + label::after {
+  color: var(--accent-success);
+}
+
+body.dark .empty-state {
+  color: var(--text-muted);
+}
+
+body.dark .todo-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Desain Responsif */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px;
+    margin: 10px;
+    max-width: 100%;
+  }
+  
+  .header h2 {
+    font-size: 20px;
+  }
+  
+  body {
+    padding: 10px;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+  
+  .todo-list {
+    max-height: 50vh;
+  }
+}
+
+/* Input Tambah Todo (Asumsi untuk fitur lengkap) */
+.add-todo-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: var(--transition);
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.add-todo-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-hover);
+  background: white;
+  transform: scale(1.02);
+}
+
+body.dark .add-todo-input {
+  background: rgba(49, 51, 63, 0.8);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: var(--text-primary);
+}
+
+body.dark .add-todo-input::placeholder {
+  color: var(--text-muted);
+}
